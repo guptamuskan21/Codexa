@@ -8,6 +8,25 @@ Codexa is an AI-powered online coding platform that brings code translation, pro
 
 ---
 
+
+---
+
+## Screenshots
+
+### 1. Codexa Homepage
+![Codexa Homepage](screenshots/homepage.png)
+
+### 2. AI Code Translator
+![Code Translator](screenshots/translator.png)
+
+### 3. Online Code Execution
+![Code Execution](screenshots/execution.png)
+
+### 4. AI Code Debugger
+![AI Debugger](screenshots/debugger.png)
+
+---
+
 ## Features
 
 - **AI Code Translation:** Translate code between supported programming languages using Google Gemini AI.
