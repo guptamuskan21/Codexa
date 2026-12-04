@@ -1,40 +1,65 @@
-# Codexa — AI-Powered Code Translator & Compiler
+# Codexa — AI Code Translator, Compiler & Debugger
 
-**Codexa** is a web-based coding platform that combines multi-language code translation, online code execution, and AI-powered debugging in one interface.
+**Write. Translate. Execute. Debug.**
 
-Write code, translate it into another programming language, execute it online, and identify and fix errors with AI assistance.
+Codexa is an AI-powered online coding platform that brings code translation, program execution, and AI-assisted debugging into one browser-based workspace. It helps developers write code, convert it between programming languages, execute programs, and understand and fix coding errors.
+
+🌐 **Live Project:** [Codexa — Live Working Website](https://codexa-virid.vercel.app/)
+
+---
 
 ## Features
 
-- **Code Translation:** Translate code between C, C++, Python, Java, and JavaScript.
-- **Online Compiler:** Execute code online and view execution results.
-- **AI Debugger:** Analyze programming errors, explain the cause, and generate corrected code.
-- **Apply Fix:** Apply AI-generated corrections directly to the code editor.
-- **Code Editor:** Syntax highlighting and language-specific editing using CodeMirror.
-- **Responsive Interface:** Access Codexa through desktop and mobile browsers.
+- **AI Code Translation:** Translate code between supported programming languages using Google Gemini AI.
+- **Online Code Compiler:** Write and execute programs directly in your browser.
+- **AI Code Debugger:** Analyze code errors, understand potential issues, and generate corrected code.
+- **Interactive Code Editor:** Write and edit code using CodeMirror 6.
+- **Execution Results:** View program output and execution status.
+- **Multiple Language Support:** Work with Python, Java, C, C++, and JavaScript.
+- **Browser-Based Platform:** Access coding tools without installing a local compiler.
 
 ## Technology Stack
 
-| Component | Technologies |
+| Category | Technologies |
 |---|---|
-| Frontend | React, Vite, JavaScript, HTML, CSS |
-| Backend | Python, Django, Django REST Framework |
-| Database | PostgreSQL (Neon) |
-| AI Integration | Google Gemini API |
-| Code Execution | Judge0 CE |
+| Frontend | React.js, JavaScript, HTML5, CSS3 |
+| Build Tool | Vite |
 | Code Editor | CodeMirror 6 |
-| Static File Serving | WhiteNoise |
-| Deployment | Vercel, Render |
+| Backend | Python, Django, Django REST Framework |
+| AI Integration | Google Gemini API |
+| Code Execution | Judge0 CE API |
+| Database | Neon PostgreSQL |
+| Frontend Deployment | Vercel |
+| Backend Deployment | Render |
 
-## Supported Programming Languages
+## System Architecture
 
-- C
-- C++
-- Python
-- Java
-- JavaScript
+Codexa uses a frontend-backend architecture. The frontend communicates with the Django REST API, which processes requests and integrates with external AI and code execution services.
 
-## Project Architecture
+```text
+                  USER
+                    |
+                    v
+             REACT + VITE
+                FRONTEND
+                    |
+                    v
+              DJANGO REST
+                 BACKEND
+                    |
+          +---------+---------+
+          |         |         |
+          v         v         v
+       GEMINI    JUDGE0     NEON
+        API       CE       POSTGRESQL
+          |         |         |
+          v         v         v
+      AI Code    Program   Database
+     Translation Execution Connectivity
+     & Debugging
+```
+
+## Project Structure
 
 ```text
 Codexa/
@@ -67,18 +92,32 @@ Codexa/
 └── README.md
 ```
 
+## Supported Programming Languages
+
+Codexa supports the following programming languages:
+
+- Python
+- Java
+- C
+- C++
+- JavaScript
+
+Translation and execution availability depends on the selected source language, target language, and execution service.
+
 ## Getting Started
+
+Follow these instructions to run Codexa locally.
 
 ### Prerequisites
 
-Install the following:
+Install the following before starting:
 
 - Python 3.12 or later
 - Node.js and npm
 - Git
 - Google Gemini API key
 
-### 1. Clone the repository
+### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/guptamuskan21/Codexa.git
@@ -87,13 +126,13 @@ cd Codexa
 
 ### 2. Backend Setup
 
-Navigate to the backend:
+Navigate to the backend directory:
 
 ```bash
 cd backend
 ```
 
-Create a virtual environment:
+Create a Python virtual environment:
 
 ```bash
 python -m venv venv
@@ -102,10 +141,10 @@ python -m venv venv
 Activate it on Windows:
 
 ```powershell
-.\venv\Scripts\Activate.ps1
+venv\Scripts\activate
 ```
 
-Install dependencies:
+Install the required dependencies:
 
 ```bash
 pip install -r requirements.txt
@@ -122,15 +161,13 @@ GEMINI_API_KEY=your_gemini_api_key
 GEMINI_MODEL=your_configured_gemini_model
 
 JUDGE0_URL=https://ce.judge0.com
-
-# Optional: use Neon PostgreSQL
-DATABASE_URL=your_postgresql_connection_string
-
-CORS_ALLOWED_ORIGINS=http://localhost:5173
-CSRF_TRUSTED_ORIGINS=http://localhost:5173
 ```
 
-If `DATABASE_URL` is omitted, the backend uses its SQLite fallback.
+If using PostgreSQL, configure your database connection:
+
+```env
+DATABASE_URL=your_database_connection_url
+```
 
 Run database migrations:
 
@@ -138,82 +175,100 @@ Run database migrations:
 python manage.py migrate
 ```
 
-Start the backend:
+Start the Django development server:
 
 ```bash
 python manage.py runserver
 ```
 
-Backend runs at:
+Backend server:
 
-`http://127.0.0.1:8000/`
+```text
+http://127.0.0.1:8000/
+```
 
 ### 3. Frontend Setup
 
-Open a second terminal:
+Open a new terminal and navigate to the frontend directory:
 
 ```bash
-cd frontend
+cd Codexa/frontend
 ```
 
-Install dependencies:
+Install frontend dependencies:
 
 ```bash
 npm install
 ```
 
-Start the development server:
+Create a `.env` file inside the `frontend` directory:
+
+```env
+VITE_API_URL=http://127.0.0.1:8000/api
+```
+
+Start the frontend development server:
 
 ```bash
 npm run dev
 ```
 
-Frontend runs at:
+Open the application:
 
-`http://localhost:5173/`
+```text
+http://localhost:5173/
+```
 
 ## API Endpoints
 
-| Method | Endpoint | Description |
+The backend exposes the following REST API endpoints:
+
+| Endpoint | Method | Description |
 |---|---|---|
-| GET | `/api/health/` | Backend health check |
-| POST | `/api/translate/` | Translate source code |
-| POST | `/api/execute/` | Execute submitted code |
-| POST | `/api/debug/` | Analyze and debug code using AI |
+| `/api/health/` | GET | Check backend and database health |
+| `/api/translate/` | POST | Translate code using AI |
+| `/api/execute/` | POST | Execute submitted code |
+| `/api/debug/` | POST | Analyze and debug code using AI |
 
 ## Environment Variables
 
-Never commit your `.env` file or expose API keys and database credentials publicly.
+The following environment variables are used to configure the application.
 
-Keep the following values configured through environment variables:
+| Variable | Description |
+|---|---|
+| `DJANGO_SECRET_KEY` | Django application secret key |
+| `DJANGO_DEBUG` | Enables or disables debug mode |
+| `DJANGO_ALLOWED_HOSTS` | Allowed backend hostnames |
+| `DATABASE_URL` | PostgreSQL database connection URL |
+| `GEMINI_API_KEY` | Google Gemini API key |
+| `GEMINI_MODEL` | Configured Gemini model |
+| `JUDGE0_URL` | Judge0 execution API URL |
+| `VITE_API_URL` | Backend API base URL for the frontend |
 
-- `DJANGO_SECRET_KEY`
-- `DJANGO_DEBUG`
-- `DJANGO_ALLOWED_HOSTS`
-- `GEMINI_API_KEY`
-- `GEMINI_MODEL`
-- `JUDGE0_URL`
-- `DATABASE_URL`
-- `CORS_ALLOWED_ORIGINS`
-- `CSRF_TRUSTED_ORIGINS`
+**Security note:** Never commit `.env` files, API keys, database credentials, or Django secret keys to GitHub. Configure production credentials through your deployment platform's environment settings.
 
 ## Deployment
 
-The planned production deployment architecture is:
+Codexa is deployed using the following services:
 
-- **Frontend:** Vercel
-- **Backend:** Render
-- **Database:** Neon PostgreSQL
-
-Production environment variables must be configured in the respective hosting platforms.
+| Component | Platform |
+|---|---|
+| Frontend | Vercel |
+| Backend | Render |
+| Database | Neon PostgreSQL |
+| AI Integration | Google Gemini API |
+| Code Execution | Judge0 CE |
 
 ## Future Improvements
 
-- User authentication and accounts
-- Save and manage code snippets
-- More programming language support
-- Code execution history
-- Improved AI debugging and code suggestions
+Potential enhancements for future versions include:
+
+- User authentication and personalized coding workspaces.
+- Saving and managing code snippets.
+- Additional programming language support.
+- Code optimization and explanation features.
+- Improved debugging suggestions.
+- Execution history and saved results.
 
 ## Author
 
@@ -223,4 +278,6 @@ GitHub: [@guptamuskan21](https://github.com/guptamuskan21)
 
 ---
 
-*Codexa — Write. Translate. Execute. Debug.*
+If you find this project interesting, consider giving the repository a ⭐.
+
+**GitHub Repository:** [Codexa](https://github.com/guptamuskan21/Codexa)
