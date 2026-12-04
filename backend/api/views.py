@@ -2,7 +2,7 @@
 from rest_framework.decorators import api_view
 from rest_framework.response import Response
 from rest_framework import status
-
+from django.db import connection, DatabaseError
 from .gemini_service import translate_code, debug_code
 from .judge0_service import execute_code
 
@@ -13,12 +13,23 @@ SUPPORTED_LANGUAGES = ["C", "C++", "Python", "Java", "JavaScript"]
 # Health Check API
 @api_view(["GET"])
 def health_check(request):
-    return Response({
-        "success": True,
-        "message": "Codexa API is running!",
-        "project": "Codexa"
-    })
+    try:
+        connection.ensure_connection()
+        database_status = "Connected"
+        success = True
+        response_status = 200
 
+    except DatabaseError:
+        database_status = "Unavailable"
+        success = False
+        response_status = 503
+
+    return Response({
+        "success": success,
+        "message": "Codexa API is running!",
+        "project": "Codexa",
+        "database": database_status
+    }, status=response_status)
 
 # Code Translation API
 @api_view(["POST"])
