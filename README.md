@@ -4,7 +4,7 @@
 
 Codexa is an AI-powered online coding platform that brings code translation, program execution, and AI-assisted debugging into one browser-based workspace. It helps developers write code, convert it between programming languages, execute programs, and understand and fix coding errors.
 
-🌐 **Live Project:** [Codexa — Live Working Website](https://codexa-virid.vercel.app/)
+🌐 **Live Demo:** [Launch Codexa — Online Compiler](https://codexa-virid.vercel.app/)
 
 ---
 
